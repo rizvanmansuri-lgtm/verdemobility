@@ -202,3 +202,31 @@ html{scroll-behavior:smooth}
 .vm-orbit-page .why-list button,.vm-orbit-page .why-list button[aria-pressed=true]{padding:9px 14px;font-size:.85rem;background:#fff}
 .vm-orbit-page .why-list button[aria-pressed=true]{background:#c9efce}}
 @media(prefers-reduced-motion:reduce){.vm-orbit-page .why-view .draw{stroke-dashoffset:0}}
+
+/* v5: photos, clean nav, livelier banner */
+.vm-orbit-page .subnav{overflow-y:hidden;scrollbar-width:none}
+.vm-orbit-page .subnav::-webkit-scrollbar{display:none}
+.vm-orbit-page .scenes{gap:24px}
+.vm-orbit-page .media{position:relative;margin-bottom:52px}
+.vm-orbit-page .media .pic{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;transition:transform .4s}
+.vm-orbit-page .scene:hover .pic{transform:translateY(-6px)}
+.vm-orbit-page .badge{position:absolute;left:50%;bottom:-38px;translate:-50% 0;width:140px;padding:6px 10px;background:#fff;border-radius:16px;box-shadow:0 12px 30px #10231a26}
+.vm-orbit-page .badge svg{display:block;width:100%;height:74px;background:none}
+.vm-orbit-page .why-view{justify-content:flex-start;padding:0 0 28px}
+.vm-orbit-page .why-view :is(h3,p){padding:0 24px}
+.vm-orbit-page .shot{position:relative;width:100%;height:320px;margin-bottom:44px;background:#eef9f0}
+.vm-orbit-page .shot img{width:100%;height:100%;object-fit:cover;border-radius:0}
+.vm-orbit-page .shot img.fit{object-fit:contain;padding:22px}
+.vm-orbit-page .why-view.on .shot img:not(.fit){animation:vmzoom 4.5s ease both}
+@keyframes vmzoom{from{transform:scale(1.1)}}
+.vm-orbit-page .shot{overflow:visible;clip-path:inset(0 0 -60px 0)}
+.vm-orbit-page .why-view .shot svg{position:absolute;right:20px;bottom:-34px;width:96px;height:76px;margin:0;padding:8px;background:#fff;border-radius:16px;box-shadow:0 12px 30px #10231a26}
+.vm-orbit-page .stage .ring{animation-duration:14s;border-width:2px}
+.vm-orbit-page .stage .r2{animation-duration:20s}
+.vm-orbit-page .sweep{position:absolute;inset:6%;border-radius:50%;background:conic-gradient(#3cb64800 0 55%,#3cb648);-webkit-mask:radial-gradient(closest-side,#0000 calc(100% - 7px),#000 calc(100% - 6px));mask:radial-gradient(closest-side,#0000 calc(100% - 7px),#000 calc(100% - 6px));animation:vmspin 4s linear infinite}
+.vm-orbit-page .wave{position:absolute;width:74%;aspect-ratio:1;border-radius:50%;border:2px solid var(--g);animation:vmwave 3s ease-out infinite;pointer-events:none}
+.vm-orbit-page .w2{animation-delay:1.5s}
+@keyframes vmwave{from{opacity:.8}to{opacity:0;transform:scale(1.36)}}
+.vm-orbit-page .core{position:relative;animation:vmfloat 5s ease-in-out infinite alternate}
+@keyframes vmfloat{to{translate:0 -10px}}
+@media(max-width:760px){.vm-orbit-page .shot{height:230px}.vm-orbit-page .scenes{grid-template-columns:1fr}}

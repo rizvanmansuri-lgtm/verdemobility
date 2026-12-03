@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VM Orbit Gateway | EV Charging for Every Bay | VerdeMobility</title>
+<meta name="description" content="VM Orbit Gateway: one internet-connected gateway and Wi-SUN wireless AC chargers for apartments, offices and shared parking.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="satellite-charger.css" rel="stylesheet">
+</head>
+<body>
+<!-- Site header / navbar goes here -->
+<main class="vm-orbit-page">
+
+<section class="hero"><div class="wrap split">
+ <div class="intro">
+  <h1><span>VM Orbit</span> Gateway</h1>
+  <p class="tag">EV charging for <em class="swap">every bay.</em></p>
+  <p>One gateway connects to the internet. Every charger talks to it wirelessly over Wi-SUN and needs only a power feed, with no SIM or data cable at each bay.</p>
+  <div class="actions"><a class="btn" href="#contact">Get a quote</a><a class="btn ghost" href="#demo">Try the live demo</a></div>
+  <dl class="stats"><div><dt>Max per Type 2 bay</dt><dd><span>7.5</span> kW</dd></div><div><dt>Gateway power backup</dt><dd><span>2</span> hrs</dd></div><div><dt>Modem for the site</dt><dd><span>1</span></dd></div></dl>
+ </div>
+ <div class="stage">
+  <div class="ring r1"><i></i><i></i></div><div class="ring r2"><i></i><i></i><i></i></div>
+  <div class="core"><img src="images/orbit-hero.webp" alt="VM Orbit Gateway and wall-mounted chargers in a residential parking area"></div>
+ </div>
+</div></section>
+<nav class="subnav" aria-label="Page sections"><div class="progress"></div><a href="#overview">Overview</a><a href="#demo">Live demo</a><a href="#how">How it works</a><a href="#fits">Where it fits</a><a href="#specs">Specs</a></nav>
+
+<section id="demo" class="stagebg"><div class="wrap">
+ <h2>Park a car. Watch the power share.</h2>
+ <p class="lead">Tap any bay to plug a car in or out. The gateway splits the available site power across active chargers.</p>
+ <div class="demo">
+  <div class="map"><svg aria-hidden="true"></svg><div class="gw">VM Orbit<small>Gateway</small></div></div>
+  <div class="panel">
+   <label for="cap">Site power available <output id="capOut"></output></label><input id="cap" type="range" min="15" max="60" step="1" value="30">
+   <label for="num">Bays installed <output id="numOut"></output></label><input id="num" type="range" min="3" max="12" value="8">
+   <div class="read" aria-live="polite"><p><b id="act"></b>cars charging</p><p><b id="each"></b>kW per car</p></div>
+   <div class="meter"><span></span></div><p id="used"></p>
+   <small>Illustrative simulation assuming equal sharing and up to 7.5 kW per bay. Actual allocation depends on site configuration and vehicles.</small>
+  </div>
+ </div>
+</div></section>
+
+<section id="overview"><div class="wrap">
+ <h2>Charging that scales bay by bay</h2>
+ <p class="lead">Get a fully managed, app-enabled charging network at a lower cost per bay. Start small and expand as demand grows, without major civil work or disruption to residents.</p>
+ <div class="scenes"><article class="scene"><svg viewBox="0 0 200 120" aria-hidden="true"><rect class="fill" style="" x="87" y="8" width="26" height="34" rx="6"/><rect class="" style="" x="22" y="78" width="26" height="34" rx="6"/><path class="flowline" d="M100 42 L35 78"/><rect class="" style="" x="87" y="78" width="26" height="34" rx="6"/><path class="flowline" d="M100 42 L100 78"/><rect class="" style="" x="152" y="78" width="26" height="34" rx="6"/><path class="flowline" d="M100 42 L165 78"/></svg><h3>Less infrastructure</h3><p>No data cabling between chargers, and no modem or SIM in any Satellite charger.</p></article><article class="scene"><svg viewBox="0 0 200 120" aria-hidden="true"><rect class="track" style="" x="30" y="14" width="28" height="92" rx="6"/><rect class="level" style="animation-delay:0s" x="30" y="14" width="28" height="92" rx="6"/><rect class="track" style="" x="86" y="14" width="28" height="92" rx="6"/><rect class="level" style="animation-delay:-1s" x="86" y="14" width="28" height="92" rx="6"/><rect class="track" style="" x="142" y="14" width="28" height="92" rx="6"/><rect class="level" style="animation-delay:-2s" x="142" y="14" width="28" height="92" rx="6"/></svg><h3>Managed power</h3><p>The Orbit shares available power across active chargers.</p></article><article class="scene"><svg viewBox="0 0 200 120" aria-hidden="true"><rect class="pop" style="animation-delay:0.0s" x="14" y="44" width="28" height="38" rx="6"/><rect class="pop" style="animation-delay:0.5s" x="50" y="44" width="28" height="38" rx="6"/><rect class="pop" style="animation-delay:1.0s" x="86" y="44" width="28" height="38" rx="6"/><rect class="pop" style="animation-delay:1.5s" x="122" y="44" width="28" height="38" rx="6"/><rect class="pop" style="animation-delay:2.0s" x="158" y="44" width="28" height="38" rx="6"/><path class="flowline" d="M14 100 H188"/></svg><h3>Room to grow</h3><p>Start with a few bays and add chargers as charging demand increases.</p></article></div>
+</div></section>
+
+<section class="tint"><div class="wrap">
+ <h2>Why developers choose it</h2>
+ <div class="why"><div class="why-list"><button type="button" aria-pressed="true"><span>Lower capex</span><i></i></button><button type="button" aria-pressed="false"><span>Lower opex</span><i></i></button><button type="button" aria-pressed="false"><span>Smart load balancing</span><i></i></button><button type="button" aria-pressed="false"><span>Centralized power management</span><i></i></button><button type="button" aria-pressed="false"><span>Remote management</span><i></i></button><button type="button" aria-pressed="false"><span>Scales with demand</span><i></i></button><button type="button" aria-pressed="false"><span>Lower line losses</span><i></i></button><button type="button" aria-pressed="false"><span>Flexible billing</span><i></i></button></div><div class="why-stage"><article class="why-view on"><svg viewBox="0 0 200 120" aria-hidden="true"><path class="draw" pathLength="1" d="M40 25 V100 H170"/><path class="draw" pathLength="1" d="M55 40 L85 62 L110 55 L155 88"/><path class="draw" pathLength="1" d="M138 90 L156 89 L153 72"/></svg><h3>Lower capex</h3><p>Satellite chargers carry no modem, screen or cloud hardware, so each bay costs less than a standalone smart charger.</p></article><article class="why-view"><svg viewBox="0 0 200 120" aria-hidden="true"><path class="draw" pathLength="1" d="M100 105 V55"/><path class="draw" pathLength="1" d="M75 105 H125"/><path class="draw" pathLength="1" d="M80 40 a28 28 0 0 1 40 0"/><path class="draw" pathLength="1" d="M65 25 a50 50 0 0 1 70 0"/><path class="draw" pathLength="1" d="M93 52 a10 10 0 0 1 14 0"/></svg><h3>Lower opex</h3><p>One modem and one data plan for the whole site.</p></article><article class="why-view"><svg viewBox="0 0 200 120" aria-hidden="true"><path class="draw" pathLength="1" d="M100 20 V100 M60 100 H140 M45 38 H155"/><path class="draw" pathLength="1" d="M45 38 L28 72 H62 Z"/><path class="draw" pathLength="1" d="M155 38 L138 72 H172 Z"/></svg><h3>Smart load balancing</h3><p>Add bays without upgrading the building supply for peak load.</p></article><article class="why-view"><svg viewBox="0 0 200 120" aria-hidden="true"><path class="draw" pathLength="1" d="M100 60 L45 28 M100 60 L155 28 M100 60 L45 95 M100 60 L155 95"/><path class="draw" pathLength="1" d="M82 60 a18 18 0 1 0 36 0 a18 18 0 1 0 -36 0"/></svg><h3>Centralized power management</h3><p>One point of control and visibility for every charger on site.</p></article><article class="why-view"><svg viewBox="0 0 200 120" aria-hidden="true"><path class="draw" pathLength="1" d="M45 25 H155 V85 H45 Z M75 105 H125 M100 85 V105"/><path class="draw" pathLength="1" d="M65 65 L85 48 L105 60 L135 40"/></svg><h3>Remote management</h3><p>Monitor, configure and control every charger over OCPP 1.6J.</p></article><article class="why-view"><svg viewBox="0 0 200 120" aria-hidden="true"><path class="draw" pathLength="1" d="M35 105 V80 H60 V105 M88 105 V58 H113 V105 M141 105 V32 H166 V105"/><path class="draw" pathLength="1" d="M35 55 L150 15 M130 12 L152 14 L142 33"/></svg><h3>Scales with demand</h3><p>New chargers join the existing mesh as more residents buy EVs.</p></article><article class="why-view"><svg viewBox="0 0 200 120" aria-hidden="true"><path class="draw" pathLength="1" d="M112 12 L68 68 H98 L88 108 L134 50 H103 Z"/></svg><h3>Lower line losses</h3><p>Chargers sit close to their bays, with shorter cable runs.</p></article><article class="why-view"><svg viewBox="0 0 200 120" aria-hidden="true"><path class="draw" pathLength="1" d="M45 28 H155 V94 H45 Z M45 48 H155"/><path class="draw" pathLength="1" d="M60 76 H100"/><path class="draw" pathLength="1" d="M125 74 l8 8 l14 -16"/></svg><h3>Flexible billing</h3><p>RFID, QR code and app authentication, plus POS payment at the gateway.</p></article></div></div>
+</div></section>
+
+<section id="how"><div class="wrap">
+ <h2>How it works</h2>
+ <p class="lead">Only the VM Orbit Gateway needs an internet connection to the Charging Management System (CMS).</p>
+ <div class="steps" role="group" aria-label="Trace the system"><button type="button" data-step="0">1. App to cloud</button><button type="button" data-step="1">2. Cloud to gateway</button><button type="button" data-step="2">3. Gateway to chargers</button></div>
+ <div class="flow" role="img" aria-label="EV Life app links to the CMS, which links to the VM Orbit Gateway over GSM, Ethernet or Wi-Fi. The gateway links to Compact Chargers 1 to N over a Wi-SUN mesh.">
+  <div class="row"><b>EV Life mobile app</b><b>Charging Management System</b></div>
+  <i>GSM / Ethernet / Wi-Fi</i>
+  <div class="row"><b class="hub">VM Orbit Gateway</b></div>
+  <i>Wi-SUN wireless mesh</i>
+  <div class="row chargers"><b>Compact Charger 1</b><b>Compact Charger 2</b><b>Compact Charger 3</b><b>Compact Charger N</b></div>
+  <p>Power: grid supply → energy meter → each charger</p>
+ </div>
+ <div class="grid"><article class="card"><h3>VM Orbit Gateway</h3><p>The site's single gateway. Connects over GSM, Ethernet or Wi-Fi and speaks OCPP 1.6J.</p></article><article class="card"><h3>Compact Chargers</h3><p>One per bay, each with its own safety protection, RFID reader and status lights. Type 2 AC up to 32 A.</p></article><article class="card"><h3>Wi-SUN mesh</h3><p>Chargers relay for each other, so the network extends as you add bays and routes around obstacles.</p></article></div>
+</div></section>
+
+<section id="fits"><div class="wrap">
+ <h2>Where it fits</h2>
+ <p class="lead">Built for group installations where many cars park together. For a single standalone charger, VerdeMobility's networked chargers are the better fit.</p>
+ <div class="split"><img src="images/residential-parking.webp" alt="Wi-SUN mesh across a residential parking row"><div><h3>Residential parking</h3><p>Apartment complexes, gated communities and housing societies. Residents charge in their own bay, authenticate with an RFID card or the app, and can be billed individually.</p></div></div>
+ <div class="split flip"><img src="images/business-parking.webp" alt="Wi-SUN mesh across two basement levels of a business park"><div><h3>Commercial and public parking</h3><p>Offices, malls, hotels, hospitals and public parking, with app, QR and POS payments and remote bay management. The mesh spans basement levels, with internet needed only at the gateway.</p></div></div>
+</div></section>
+
+<section id="specs" class="tint"><div class="wrap">
+ <h2>Technical datasheet</h2>
+ <p class="lead">Choose a product to see its key ratings.</p>
+ <div class="ds-tabs" role="tablist" aria-label="Products"><button type="button" role="tab" id="ds-t0" aria-controls="ds-p0" aria-selected="true" tabindex="0">VM Orbit Gateway</button><button type="button" role="tab" id="ds-t1" aria-controls="ds-p1" aria-selected="false" tabindex="-1">Type 2 AC charger</button><button type="button" role="tab" id="ds-t2" aria-controls="ds-p2" aria-selected="false" tabindex="-1">BharatAC charger</button></div>
+ <div class="ds-stage">
+  <div class="ds-panel" role="tabpanel" id="ds-p0" aria-labelledby="ds-t0">
+   <div class="ds-shot"><img src="images/orbit-gateway.webp" alt="VM Orbit Gateway"></div>
+   <div class="ds-info"><h3>VM Orbit Gateway</h3><p>The single internet-connected gateway for the whole site.</p><ul class="ds-big"><li><b>10"</b><span>TFT LCD display</span></li><li><b>2 hrs</b><span>power backup</span></li><li><b>1.6J</b><span>OCPP</span></li></ul><dl><div><dt>Master communication</dt><dd>GSM / Ethernet / Wi-Fi</dd></div><div><dt>Master protocol</dt><dd>OCPP 1.6J</dd></div><div><dt>Slave communication</dt><dd>Wi-SUN</dd></div><div><dt>Slave protocol</dt><dd>Proprietary protocol</dd></div></dl></div>
+  </div>
+  <div class="ds-panel" role="tabpanel" id="ds-p1" aria-labelledby="ds-t1" hidden>
+   <div class="ds-shot"><img src="images/charger-type2.webp" alt="Type 2 AC charger"></div>
+   <div class="ds-info"><h3>Type 2 AC charger</h3><p>For electric 4-wheelers.</p><ul class="ds-big"><li><b>7.5 kW</b><span>maximum power, up to</span></li><li><b>32 A</b><span>maximum current</span></li><li><b>Type 2</b><span>connector</span></li></ul><dl><div><dt>Output connector</dt><dd>Type 2 AC (IEC 62196-2)</dd></div><div><dt>Vehicle compatibility</dt><dd>Electric 4-wheelers</dd></div></dl></div>
+  </div>
+  <div class="ds-panel" role="tabpanel" id="ds-p2" aria-labelledby="ds-t2" hidden>
+   <div class="ds-shot"><img src="images/charger-bharatac.webp" alt="BharatAC charger"></div>
+   <div class="ds-info"><h3>BharatAC charger</h3><p>For electric 2-wheelers.</p><ul class="ds-big"><li><b>3.3 kW</b><span>maximum power, up to</span></li><li><b>16 A</b><span>current, up to</span></li><li><b>3-pin</b><span>plug</span></li></ul><dl><div><dt>Output connector</dt><dd>BharatAC (3-pin plug)</dd></div><div><dt>Vehicle compatibility</dt><dd>Electric 2-wheelers</dd></div></dl></div>
+  </div>
+ </div>
+ <h3 class="ds-sub">Charger specifications</h3>
+ <div class="ds-grid"><article class="ds-card"><h4>Input power</h4><dl><div><dt>Input voltage</dt><dd>230/240 VAC, 50 Hz, single-phase</dd></div></dl></article><article class="ds-card"><h4>Communication</h4><dl><div><dt>Connectivity and CMS</dt><dd>Proprietary protocol, Wi-SUN</dd></div><div><dt>Charger and vehicle</dt><dd>IEC 61851-1</dd></div></dl></article><article class="ds-card"><h4>User interface</h4><dl><div><dt>Push button</dt><dd>Emergency stop (mushroom red)</dd></div><div><dt>Authentication</dt><dd>Mobile app / QR code / RFID card</dd></div><div><dt>Visual indication</dt><dd>RGB LEDs</dd></div><div><dt>RFID reader</dt><dd>RC522, ISO/IEC 14443A / MIFARE</dd></div></dl></article><article class="ds-card"><h4>Environment</h4><dl><div><dt>Ambient temperature</dt><dd>0 °C to 55 °C</dd></div><div><dt>Storage temperature</dt><dd>-20 °C to 60 °C</dd></div><div><dt>Altitude</dt><dd>&lt; 2000 m</dd></div><div><dt>Humidity</dt><dd>5% to 95%, non-condensing</dd></div></dl></article></div>
+ <div class="ds-card ds-protect"><h4>Built-in protection</h4><ul><li>Over current</li><li>Under voltage</li><li>Over voltage</li><li>Residual current</li><li>Surge protection</li><li>Short circuit</li><li>Ground fault</li><li>Over temperature</li><li>Electric shock</li><li>Emergency shutdown with alarm</li></ul></div>
+</div></section>
+
+<section id="contact" class="cta"><div class="wrap">
+ <h2>Plan charging for your property</h2>
+ <p>Tell us how many bays you have and we will help you size the system.</p>
+ <div class="actions"><a class="btn" href="mailto:info@verdemobility.com?subject=VM%20Orbit%20Gateway%20enquiry">Email us</a><a class="btn ghost" href="tel:+919898042339">+91 98980 42339</a></div>
+</div></section>
+</main>
+<!-- Site footer goes here -->
+<script src="satellite-charger.js"></script>
+</body>
+</html>

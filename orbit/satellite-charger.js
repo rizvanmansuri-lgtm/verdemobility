@@ -71,11 +71,9 @@
     c.style.setProperty('--y', e.clientY - r.top + 'px');
   }));
 
-  // section nav + progress
+  // section nav
   const links = $$('.subnav a');
   function onScroll() {
-    const r = root.getBoundingClientRect();
-    $('.progress').style.transform = `scaleX(${Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)))})`;
     let current;
     links.forEach(a => { if ($(a.hash).getBoundingClientRect().top < innerHeight * 0.4) current = a; });
     links.forEach(a => a.classList.toggle('on', a === current));
