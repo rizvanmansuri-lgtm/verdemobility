@@ -230,3 +230,32 @@ html{scroll-behavior:smooth}
 .vm-orbit-page .core{position:relative;animation:vmfloat 5s ease-in-out infinite alternate}
 @keyframes vmfloat{to{translate:0 -10px}}
 @media(max-width:760px){.vm-orbit-page .shot{height:230px}.vm-orbit-page .scenes{grid-template-columns:1fr}}
+
+/* v6: demo guidance */
+.vm-orbit-page .howto{list-style:none;padding:0;margin:0 0 28px;display:flex;flex-wrap:wrap;gap:12px}
+.vm-orbit-page .howto li{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 18px 8px 8px;font-weight:500}
+.vm-orbit-page .howto b{width:28px;height:28px;border-radius:50%;background:var(--g);color:var(--dark);display:grid;place-items:center}
+.vm-orbit-page .mapbox{min-width:0}
+.vm-orbit-page .legend{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;font-size:.9rem}
+.vm-orbit-page .legend i{display:inline-block;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid #b5c8ba;vertical-align:-3px;margin-right:8px}
+.vm-orbit-page .legend i.busy{background:#c9efce;border-color:var(--g)}
+.vm-orbit-page .bay.hint{border:3px solid var(--g);animation:vmpulse 1.4s infinite;z-index:2}
+.vm-orbit-page .bay.hint::after{content:"👆 Tap here";position:absolute;top:calc(100% + 8px);left:50%;translate:-50% 0;white-space:nowrap;background:var(--dark);color:#fff;padding:6px 12px;border-radius:99px;font-size:.8rem;animation:vmnudge .7s ease-in-out infinite alternate;pointer-events:none}
+@keyframes vmnudge{to{transform:translateY(6px)}}
+/* v6: picture diagram */
+.vm-orbit-page .flow b{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:170px}
+.vm-orbit-page .flow b svg{width:56px;height:56px;fill:none;stroke:#2da53f;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.vm-orbit-page .flow b img{height:80px;width:auto;border-radius:0}
+.vm-orbit-page .flow b.hub img{height:110px}
+.vm-orbit-page .flow b small{font-weight:400;font-size:.8rem}
+.vm-orbit-page .flow b em{display:block;border-top:1px dashed var(--line);width:100%;margin-top:6px}
+.vm-orbit-page .flow b em svg{width:44px;height:44px}
+.vm-orbit-page .flow .chargers b{min-width:0}
+.vm-orbit-page .flow b.hub{background:#e4f6e7}
+.vm-orbit-page .flow i{font-weight:600;font-size:.9rem}
+.vm-orbit-page .flow .dim{opacity:.4}
+.vm-orbit-page .explain{background:#fff;border-left:5px solid var(--g);border-radius:12px;padding:18px 22px;margin:-12px 0 28px;box-shadow:0 10px 28px #10231a14;min-height:92px}
+.vm-orbit-page .explain p{margin:0;font-size:1.05rem}
+@media(max-width:560px){.vm-orbit-page .flow b{min-width:0;flex:1 1 120px;padding:10px}.vm-orbit-page .flow .chargers b{flex-basis:40%}}
+.vm-orbit-page .explain{margin:0 0 14px;min-height:0}
+.vm-orbit-page .flow b img{max-width:100%;object-fit:contain}

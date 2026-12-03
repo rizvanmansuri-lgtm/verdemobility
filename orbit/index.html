@@ -30,10 +30,11 @@
 <section id="demo" class="stagebg"><div class="wrap">
  <h2>Park a car. Watch the power share.</h2>
  <p class="lead">Tap any bay to plug a car in or out. The gateway splits the available site power across active chargers.</p>
+ <ol class="howto"><li><b>1</b>Tap a round bay to plug in a car</li><li><b>2</b>Tap it again to unplug</li><li><b>3</b>Watch “kW per car” change</li></ol>
  <div class="demo">
-  <div class="map"><svg aria-hidden="true"></svg><div class="gw">VM Orbit<small>Gateway</small></div></div>
+  <div class="mapbox"><div class="map"><svg aria-hidden="true"></svg><div class="gw">VM Orbit<small>Gateway</small></div></div><ul class="legend"><li><i></i>Free bay (tap to plug in)</li><li><i class="busy"></i>Car charging, value in kW</li></ul></div>
   <div class="panel">
-   <label for="cap">Site power available <output id="capOut"></output></label><input id="cap" type="range" min="15" max="60" step="1" value="30">
+   <label for="cap">Site power available <output id="capOut"></output></label><input id="cap" type="range" min="15" max="60" step="1" value="22">
    <label for="num">Bays installed <output id="numOut"></output></label><input id="num" type="range" min="3" max="12" value="8">
    <div class="read" aria-live="polite"><p><b id="act"></b>cars charging</p><p><b id="each"></b>kW per car</p></div>
    <div class="meter"><span></span></div><p id="used"></p>
@@ -57,12 +58,17 @@
  <h2>How it works</h2>
  <p class="lead">Only the VM Orbit Gateway needs an internet connection to the Charging Management System (CMS).</p>
  <div class="steps" role="group" aria-label="Trace the system"><button type="button" data-step="0">1. App to cloud</button><button type="button" data-step="1">2. Cloud to gateway</button><button type="button" data-step="2">3. Gateway to chargers</button></div>
- <div class="flow" role="img" aria-label="EV Life app links to the CMS, which links to the VM Orbit Gateway over GSM, Ethernet or Wi-Fi. The gateway links to Compact Chargers 1 to N over a Wi-SUN mesh.">
-  <div class="row"><b>EV Life mobile app</b><b>Charging Management System</b></div>
-  <i>GSM / Ethernet / Wi-Fi</i>
-  <div class="row"><b class="hub">VM Orbit Gateway</b></div>
-  <i>Wi-SUN wireless mesh</i>
-  <div class="row chargers"><b>Compact Charger 1</b><b>Compact Charger 2</b><b>Compact Charger 3</b><b>Compact Charger N</b></div>
+ <div class="explain" aria-live="polite">
+  <p><strong>Step 1.</strong> The driver uses the EV Life app, which connects to the online management system.</p>
+  <p hidden><strong>Step 2.</strong> The management system talks to the VM Orbit Gateway over the internet. Only the gateway needs this connection.</p>
+  <p hidden><strong>Step 3.</strong> The gateway passes instructions to each charger wirelessly, and the chargers charge the cars.</p>
+ </div>
+ <div class="flow">
+  <div class="row"><b class=""><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="4" width="22" height="40" rx="5"/><path d="M26 13l-7 12h6l-3 10 8-13h-6z"/></svg><span>EV Life app</span><small>Driver uses a phone</small></b><b class=""><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 36a9 9 0 0 1-1-18 12 12 0 0 1 23 2 8 8 0 0 1-1 16z"/></svg><span>Management system</span><small>Online software (CMS)</small></b></div>
+  <i>Internet: GSM / Ethernet / Wi-Fi</i>
+  <div class="row"><b class="hub"><img src="images/orbit-gateway.webp" alt=""><span>VM Orbit Gateway</span><small>One per site</small></b></div>
+  <i>Wireless: Wi-SUN mesh, no data cables</i>
+  <div class="row chargers"><b class=""><img src="images/charger-bharatac.webp" alt=""><span>Charger 1</span><small>Bay 1</small><em><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 32v-8l5-10h24l5 10v8zM7 24h34M12 32v5M36 32v5"/><circle cx="15" cy="28" r="1.5"/><circle cx="33" cy="28" r="1.5"/></svg></em></b><b class=""><img src="images/charger-bharatac.webp" alt=""><span>Charger 2</span><small>Bay 2</small><em><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 32v-8l5-10h24l5 10v8zM7 24h34M12 32v5M36 32v5"/><circle cx="15" cy="28" r="1.5"/><circle cx="33" cy="28" r="1.5"/></svg></em></b><b class=""><img src="images/charger-bharatac.webp" alt=""><span>Charger 3</span><small>Bay 3</small><em><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 32v-8l5-10h24l5 10v8zM7 24h34M12 32v5M36 32v5"/><circle cx="15" cy="28" r="1.5"/><circle cx="33" cy="28" r="1.5"/></svg></em></b><b class=""><img src="images/charger-bharatac.webp" alt=""><span>Charger N</span><small>Bay N</small><em><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 32v-8l5-10h24l5 10v8zM7 24h34M12 32v5M36 32v5"/><circle cx="15" cy="28" r="1.5"/><circle cx="33" cy="28" r="1.5"/></svg></em></b></div>
   <p>Power: grid supply → energy meter → each charger</p>
  </div>
  <div class="grid"><article class="card"><h3>VM Orbit Gateway</h3><p>The site's single gateway. Connects over GSM, Ethernet or Wi-Fi and speaks OCPP 1.6J.</p></article><article class="card"><h3>Compact Chargers</h3><p>One per bay, each with its own safety protection, RFID reader and status lights. Type 2 AC up to 32 A.</p></article><article class="card"><h3>Wi-SUN mesh</h3><p>Chargers relay for each other, so the network extends as you add bays and routes around obstacles.</p></article></div>

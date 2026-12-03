@@ -7,7 +7,7 @@
   // live load-sharing demo
   const map = $('.map'), svg = $('.map svg'), cap = $('#cap'), num = $('#num');
   const NS = 'http://www.w3.org/2000/svg';
-  let on = new Set([0, 2, 5]);
+  let on = new Set([0, 2, 5]), touched = false;
   svg.setAttribute('viewBox', '0 0 100 100');
   function build() {
     svg.innerHTML = ''; $$('.bay').forEach(b => b.remove());
@@ -22,7 +22,7 @@
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'bay';
       b.style.left = x + '%'; b.style.top = y + '%';
-      b.onclick = () => { on.has(i) ? on.delete(i) : on.add(i); update(); };
+      b.onclick = () => { touched = true; on.has(i) ? on.delete(i) : on.add(i); update(); };
       map.append(b);
     }
     update();
@@ -37,6 +37,9 @@
       b.innerHTML = live ? `⚡<br>${each.toFixed(1)}` : `Bay<br>${i + 1}`;
       svg.children[i].classList.toggle('live', live);
     });
+    // pointer on the first free bay until the visitor taps one
+    const free = $$('.bay').findIndex((b, i) => !on.has(i));
+    $$('.bay').forEach((b, i) => b.classList.toggle('hint', !touched && i === free));
     $('#capOut').textContent = total + ' kW';
     $('#numOut').textContent = num.value;
     $('#act').textContent = active;
@@ -87,6 +90,7 @@
   let step = 0, timer;
   function trace(s) {
     step = s;
+    $$('.explain p').forEach((p, i) => p.hidden = i !== s);
     steps.forEach((b, i) => b.setAttribute('aria-pressed', i === s));
     nodes.forEach((el, i) => {
       el.classList.toggle('lit', groups[s].includes(i));
@@ -95,7 +99,7 @@
   }
   steps.forEach((b, i) => b.onclick = () => { clearInterval(timer); trace(i); });
   trace(0);
-  if (!calm) timer = setInterval(() => trace((step + 1) % 3), 2500);
+  if (!calm) timer = setInterval(() => trace((step + 1) % 3), 4500);
 
   // datasheet tabs
   const tabs = $$('.ds-tabs [role=tab]');
