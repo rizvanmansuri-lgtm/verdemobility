@@ -1,0 +1,38 @@
+/* ==========================================================================
+   laptop-150.css  —  OPTIONAL display-scale fix
+   --------------------------------------------------------------------------
+   Windows/Linux laptops often run at 125% / 150% / 175% display scaling.
+   That shrinks the browser viewport (1920px screen @150% = 1280px wide), so
+   the page looks zoomed-in and oversized compared to the same screen @100%.
+
+   This file scales the page back down so it looks the same as it does on a
+   100% (1920px) screen. Only affects desktop/laptop with mouse or trackpad.
+   Phones and tablets are not touched.
+
+   TO REMOVE: delete the line
+       <link rel="stylesheet" href="./assets/laptop-150.css">
+   from index.html (the file itself can stay or go).
+
+   TO TUNE: change the zoom values below (smaller number = smaller page).
+
+   NOTE: browser zoom (Ctrl +) also changes the device pixel ratio, so on a
+   desktop it is treated the same as display scaling.
+   ========================================================================== */
+
+/* 125% scale  (e.g. 1920x1080 -> 1536 wide) */
+@media (min-width:1000px) and (hover:hover) and (pointer:fine)
+   and (min-resolution:1.2dppx) and (max-resolution:1.3dppx){
+  html{zoom:0.8;}
+}
+
+/* 150% scale  (e.g. 1920x1080 -> 1280 wide) */
+@media (min-width:1000px) and (hover:hover) and (pointer:fine)
+   and (min-resolution:1.4dppx) and (max-resolution:1.6dppx){
+  html{zoom:0.6667;}
+}
+
+/* 175% scale  (e.g. 1920x1080 -> 1097 wide) */
+@media (min-width:1000px) and (hover:hover) and (pointer:fine)
+   and (min-resolution:1.7dppx) and (max-resolution:1.8dppx){
+  html{zoom:0.5714;}
+}
